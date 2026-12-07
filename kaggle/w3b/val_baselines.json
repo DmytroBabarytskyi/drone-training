@@ -1,0 +1,17 @@
+{
+ "null": {
+  "hit_rate": 0.185,
+  "collision_rate": 0.0,
+  "mean_reward": -71.79366461521826
+ },
+ "analytic hex": {
+  "hit_rate": 0.815,
+  "collision_rate": 0.615,
+  "mean_reward": 27.715072912626724
+ },
+ "analytic hex + repulsion": {
+  "hit_rate": 0.785,
+  "collision_rate": 0.5,
+  "mean_reward": 27.91359082668228
+ }
+}

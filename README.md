@@ -256,6 +256,47 @@ but that one is what produced the published numbers and figures.
 
 ---
 
+## RiE revision: finite-scale bound, overlap benchmark, learning study
+
+Additional analyses for the revised manuscript. They are separate from the
+eight preprint experiments above (`run_all.py` does not run them) and live in
+[`experiments/rie/`](experiments/rie/); every script is run from the repository
+root, e.g. `python experiments/rie/e9_finite_packing_optimum.py`, and writes
+its records to `experiments/rie/out/`. The records of the runs behind the paper
+are committed there.
+
+| script | what it does | outputs (`experiments/rie/out/`) |
+|---|---|---|
+| `e9_finite_packing_optimum.py` | Best finite packing of equal discs (balls) under an isotropic Gaussian, 2-D and 3-D (lattice and multi-start optimiser, checked against the closed form); `--figure` redraws the plot | `e9/` |
+| `bound_check_W1.py` | Numerical check of the finite-scale upper bound B(s) against actual disc packings; the proof is `out/W1/W1_bound.tex` | `W1/W1_results.csv`, `W1/W1_report.md` |
+| `e10_policy_comparison_v2.py` | Table VII protocol (same environment, seeds 3000-3099, bootstrap) extended with the W3b learners: centralised PPO and MAPPO (5 trainer seeds, 3 snapshots each) and behaviour cloning. First re-derives the original rows and checks they match `e6_policy_comparison.json` | `e10_policy_comparison_v2.json`, `*_rows.csv`, `*_groups.csv` |
+| `e11_overlap_vs_classical.py` | Overlapping (covering) regime: best arrangements found vs the manuscript's covering law and the classical confetti approximations (SULR/SOLR) across kappa = sigma/r; `--validate` and `--figure` modes | `e11/` |
+| `e12_relabel_figs.py` | Redraws two figures with corrected labels from existing records; runs no experiment | `figs/` (gitignored) |
+| `e13_learning_reference_values.py` | Reference values for the learning scenario (upper bound, best arrangement found, covering-law approximation, per-episode) and the fraction of each reached by the policies; also redraws the learning curves | `e13/` |
+
+`common.py`, `e2_sizing_law.py`, `e6_policy_comparison.py` and `figures.py` in
+the same directory are the helpers these scripts build on (the pre-release
+layout of experiments 2 and 8); `out/e6_policy_comparison.json` and
+`out/e2_sizing_law.json` are their records. Like the preprint scripts they
+import the prototype from `src/dronesim` rather than restating it.
+
+**Learning study (W3a/W3b).** The trainers are `scripts/train_swarm_intercept_ppo_w3b.py`
+(centralised PPO), `scripts/train_swarm_intercept_mappo.py` (shared decentralised
+actor, centralised critic; configs `configs/ml/mappo_swarm_intercept_seed*.yaml`)
+and `scripts/train_swarm_intercept_bc.py` (behaviour cloning of the analytic hex
+policy), with shared helpers in `scripts/w3b_common.py`. The sweeps were run on
+Kaggle: `kaggle/w3b/` holds the sweep definitions, the kernel generator
+(`build_kernels.py`) and the generated kernels, `kaggle/package_dataset.py` builds
+the code dataset the kernels read, and `kaggle/w3b_results/` the validation
+curves and selection tables. Design and results are written up in
+`kaggle/W3a_DESIGN.md` and `kaggle/W3b_REPORT.md`. Kernel metadata carries no
+credentials; running the kernels needs your own Kaggle account and API token.
+
+**Checkpoints.** The 15 PPO snapshots, 15 MAPPO snapshots and 5 BC policies that
+`e10` evaluates are in `experiments/rie/checkpoints/` (about 42 MB: PPO
+`ppo_w3b_final/`, MAPPO `mappo_w3b/`, BC `bc_w3b/`). Hyper-parameter sweep
+checkpoints and the intermediate training logs are not included.
+
 ## Status
 
 Phases 0 through 7 are complete: scaffolding, physics, manual flight, large-UAV

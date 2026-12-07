@@ -1,0 +1,194 @@
+{
+ "jobs": [
+  {
+   "name": "ppo_final_s0",
+   "arch": "ppo",
+   "point": {
+    "id": "P14",
+    "learning_rate": 0.0003,
+    "ent_coef": 0.001,
+    "clip_range": 0.2,
+    "rollout_batch": [
+     4096,
+     1024
+    ],
+    "width": 256
+   },
+   "seed": 0,
+   "steps": 5000000,
+   "argv": [
+    "scripts/train_swarm_intercept_ppo_w3b.py",
+    "--out",
+    "OUT/ppo_final_s0/model.zip",
+    "--set",
+    "learning_rate=0.0003",
+    "ent_coef=0.001",
+    "clip_range=0.2",
+    "n_steps=4096",
+    "batch_size=1024",
+    "width=256",
+    "seed=0",
+    "total_timesteps=5000000",
+    "--val-every",
+    "100000",
+    "--save-at",
+    "401408",
+    "2000000",
+    "5000000"
+   ],
+   "est_h": 3.5
+  },
+  {
+   "name": "ppo_final_s1",
+   "arch": "ppo",
+   "point": {
+    "id": "P14",
+    "learning_rate": 0.0003,
+    "ent_coef": 0.001,
+    "clip_range": 0.2,
+    "rollout_batch": [
+     4096,
+     1024
+    ],
+    "width": 256
+   },
+   "seed": 1,
+   "steps": 5000000,
+   "argv": [
+    "scripts/train_swarm_intercept_ppo_w3b.py",
+    "--out",
+    "OUT/ppo_final_s1/model.zip",
+    "--set",
+    "learning_rate=0.0003",
+    "ent_coef=0.001",
+    "clip_range=0.2",
+    "n_steps=4096",
+    "batch_size=1024",
+    "width=256",
+    "seed=1",
+    "total_timesteps=5000000",
+    "--val-every",
+    "100000",
+    "--save-at",
+    "401408",
+    "2000000",
+    "5000000"
+   ],
+   "est_h": 3.5
+  },
+  {
+   "name": "ppo_final_s2",
+   "arch": "ppo",
+   "point": {
+    "id": "P14",
+    "learning_rate": 0.0003,
+    "ent_coef": 0.001,
+    "clip_range": 0.2,
+    "rollout_batch": [
+     4096,
+     1024
+    ],
+    "width": 256
+   },
+   "seed": 2,
+   "steps": 5000000,
+   "argv": [
+    "scripts/train_swarm_intercept_ppo_w3b.py",
+    "--out",
+    "OUT/ppo_final_s2/model.zip",
+    "--set",
+    "learning_rate=0.0003",
+    "ent_coef=0.001",
+    "clip_range=0.2",
+    "n_steps=4096",
+    "batch_size=1024",
+    "width=256",
+    "seed=2",
+    "total_timesteps=5000000",
+    "--val-every",
+    "100000",
+    "--save-at",
+    "401408",
+    "2000000",
+    "5000000"
+   ],
+   "est_h": 3.5
+  },
+  {
+   "name": "ppo_final_s3",
+   "arch": "ppo",
+   "point": {
+    "id": "P14",
+    "learning_rate": 0.0003,
+    "ent_coef": 0.001,
+    "clip_range": 0.2,
+    "rollout_batch": [
+     4096,
+     1024
+    ],
+    "width": 256
+   },
+   "seed": 3,
+   "steps": 5000000,
+   "argv": [
+    "scripts/train_swarm_intercept_ppo_w3b.py",
+    "--out",
+    "OUT/ppo_final_s3/model.zip",
+    "--set",
+    "learning_rate=0.0003",
+    "ent_coef=0.001",
+    "clip_range=0.2",
+    "n_steps=4096",
+    "batch_size=1024",
+    "width=256",
+    "seed=3",
+    "total_timesteps=5000000",
+    "--val-every",
+    "100000",
+    "--save-at",
+    "401408",
+    "2000000",
+    "5000000"
+   ],
+   "est_h": 3.5
+  },
+  {
+   "name": "ppo_final_s4",
+   "arch": "ppo",
+   "point": {
+    "id": "P14",
+    "learning_rate": 0.0003,
+    "ent_coef": 0.001,
+    "clip_range": 0.2,
+    "rollout_batch": [
+     4096,
+     1024
+    ],
+    "width": 256
+   },
+   "seed": 4,
+   "steps": 5000000,
+   "argv": [
+    "scripts/train_swarm_intercept_ppo_w3b.py",
+    "--out",
+    "OUT/ppo_final_s4/model.zip",
+    "--set",
+    "learning_rate=0.0003",
+    "ent_coef=0.001",
+    "clip_range=0.2",
+    "n_steps=4096",
+    "batch_size=1024",
+    "width=256",
+    "seed=4",
+    "total_timesteps=5000000",
+    "--val-every",
+    "100000",
+    "--save-at",
+    "401408",
+    "2000000",
+    "5000000"
+   ],
+   "est_h": 3.5
+  }
+ ]
+}

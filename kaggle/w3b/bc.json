@@ -1,0 +1,136 @@
+{
+ "jobs": [
+  {
+   "name": "bc_mlp_w64",
+   "arch": "bc",
+   "seed": 0,
+   "steps": 0,
+   "point": {
+    "arch": "mlp",
+    "width": 64
+   },
+   "argv": [
+    "scripts/train_swarm_intercept_bc.py",
+    "--arch",
+    "mlp",
+    "--width",
+    "64",
+    "--out",
+    "OUT/bc_mlp_w64/bc_mlp_w64.zip",
+    "--threads",
+    "1"
+   ],
+   "est_h": 0.4
+  },
+  {
+   "name": "bc_mlp_w128",
+   "arch": "bc",
+   "seed": 0,
+   "steps": 0,
+   "point": {
+    "arch": "mlp",
+    "width": 128
+   },
+   "argv": [
+    "scripts/train_swarm_intercept_bc.py",
+    "--arch",
+    "mlp",
+    "--width",
+    "128",
+    "--out",
+    "OUT/bc_mlp_w128/bc_mlp_w128.zip",
+    "--threads",
+    "1"
+   ],
+   "est_h": 0.8
+  },
+  {
+   "name": "bc_mlp_w256",
+   "arch": "bc",
+   "seed": 0,
+   "steps": 0,
+   "point": {
+    "arch": "mlp",
+    "width": 256
+   },
+   "argv": [
+    "scripts/train_swarm_intercept_bc.py",
+    "--arch",
+    "mlp",
+    "--width",
+    "256",
+    "--out",
+    "OUT/bc_mlp_w256/bc_mlp_w256.zip",
+    "--threads",
+    "1"
+   ],
+   "est_h": 2.0
+  },
+  {
+   "name": "bc_mappo_w64",
+   "arch": "bc",
+   "seed": 0,
+   "steps": 0,
+   "point": {
+    "arch": "mappo",
+    "width": 64
+   },
+   "argv": [
+    "scripts/train_swarm_intercept_bc.py",
+    "--arch",
+    "mappo",
+    "--width",
+    "64",
+    "--out",
+    "OUT/bc_mappo_w64/bc_mappo_w64.pt",
+    "--threads",
+    "1"
+   ],
+   "est_h": 1.2000000000000002
+  },
+  {
+   "name": "bc_mappo_w128",
+   "arch": "bc",
+   "seed": 0,
+   "steps": 0,
+   "point": {
+    "arch": "mappo",
+    "width": 128
+   },
+   "argv": [
+    "scripts/train_swarm_intercept_bc.py",
+    "--arch",
+    "mappo",
+    "--width",
+    "128",
+    "--out",
+    "OUT/bc_mappo_w128/bc_mappo_w128.pt",
+    "--threads",
+    "1"
+   ],
+   "est_h": 2.4000000000000004
+  },
+  {
+   "name": "bc_mappo_w256",
+   "arch": "bc",
+   "seed": 0,
+   "steps": 0,
+   "point": {
+    "arch": "mappo",
+    "width": 256
+   },
+   "argv": [
+    "scripts/train_swarm_intercept_bc.py",
+    "--arch",
+    "mappo",
+    "--width",
+    "256",
+    "--out",
+    "OUT/bc_mappo_w256/bc_mappo_w256.pt",
+    "--threads",
+    "1"
+   ],
+   "est_h": 6.0
+  }
+ ]
+}

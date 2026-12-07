@@ -1,0 +1,38 @@
+{
+  "N": 25,
+  "r": 3.0,
+  "sigma_mean": 4.572731105058178,
+  "kappa": 1.5242437016860595,
+  "p_reach": 1.0,
+  "z": 5.3802343723677,
+  "bound_equal_area": 0.9953932578895981,
+  "best_found_label": "hex_edge_a1.748",
+  "best_found_n_starts": 14,
+  "best_found_spread_top3": 0.00033863333471995105,
+  "best_found_best_start_value": 0.9870420025163372,
+  "best_packing_label": "opt_from_hex_edge",
+  "nn_median_in_r": 1.649967906102325,
+  "nn_min_in_r": 1.5538215593484648,
+  "seed": 20261207,
+  "plug_in_at_mean_sigma": {
+    "upper_bound": 0.9953932578895981,
+    "best_found": 0.9884996428249194,
+    "covering_law": 0.9883146342473544,
+    "packing_law": 0.9044948634734272,
+    "best_packing_found": 0.9030030962745985
+  },
+  "sigma_episode_min_max": [
+    2.622516403448544,
+    7.983939722358768
+  ],
+  "per_episode_mean": {
+    "upper_bound": 0.9821697707206917,
+    "best_found": 0.9727036799682485,
+    "covering_law": 0.969809321434556,
+    "packing_law": 0.8948927041135575,
+    "best_packing_found": 0.892867608953813,
+    "bound_violations": 0,
+    "max_spread_top3": 0.0005361752114467766,
+    "min_best_minus_best_start": 6.266505628294006e-06
+  }
+}

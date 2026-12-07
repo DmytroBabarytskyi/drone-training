@@ -1,0 +1,28 @@
+# MAPPO-style second learner for SwarmInterceptEnv (scripts/train_swarm_intercept_mappo.py).
+# Shared decentralised actor on a local egocentric view (own state + k nearest
+# neighbours + cue), centralised DeepSets critic, per-agent clipped surrogate.
+# PPO hyper-parameters match ppo_swarm_intercept.yaml and the 400k snapshot matches its budget
+# (SB3 defaults otherwise) so that only the learner structure differs.
+env_config: ml/swarm_intercept
+seed: 0
+env_seed_base: 1000000        # training episode seeds; far from E6's 3000..3099
+total_timesteps: 2000000      # env steps (joint transitions); 5x the centralised PPO budget
+save_at_timesteps: [400000, 1000000]  # 400k snapshot (actually 401,408 = 196 x 2048) = PPO budget exactly
+n_envs: 16
+n_steps_per_env: 128          # 16 x 128 = 2048 env steps per rollout, = SB3 n_steps
+batch_size: 256               # env steps per minibatch (x 25 agents), = SB3 batch_size
+n_epochs: 10
+learning_rate: 0.0003
+gamma: 0.995
+gae_lambda: 0.95
+clip_range: 0.2
+ent_coef: 0.0
+vf_coef: 0.5
+max_grad_norm: 0.5
+policy:
+  k_neighbours: 6
+  length_scale_m: 10.0
+  actor_hidden: [64, 64]
+  critic_hidden: [64, 64]     # [per-drone encoder width, head width]
+  log_std_init: -0.5
+checkpoint_path: runs/rl/mappo_swarm_intercept/model_seed0.pt

@@ -1,0 +1,355 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\area}{\operatorname{area}}
+\newcommand{\vol}{\operatorname{vol}}
+
+\title{Gaussian mass of a disc packing: a rigorous bound $\eta_2\,(1+O(1/s))$}
+\author{W1 working note (revision)}
+\date{5 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $\mathcal P=\{D_i\}$ be a packing of closed discs of radius $r$ in the plane and let
+$\mu_\sigma=N(0,\sigma^2 I_2)$. The statement ``$\mu_\sigma(\bigcup D_i)\le\eta_2=\pi/\sqrt{12}$ for every
+packing and every $\sigma$'' is false. We prove the correct replacement: with $s=\sigma/r$,
+\[
+\sup_{\mathcal P}\mu_\sigma\Big(\bigcup_i D_i\Big)\ \le\ B(s)\ \le\ \eta_2\bigl(1+g(s)\bigr),
+\qquad g(s)\le \frac{C(s_0)}{s}\ \ (s\ge s_0>\tfrac12),
+\]
+\[
+\lim_{s\to\infty}s\,g(s)=R(1-\eta_2)\sqrt{\pi/2}\approx 0.1347,
+\]
+where $R=2/\sqrt3$ and $B$ is an explicit one-dimensional integral. The proof is self-contained:
+the only geometric input is Fejes T\'oth's local lemma on truncated Dirichlet cells, which we re-prove.
+A three-dimensional analogue is proved with the constant $\delta_3=0.8039$ in place of $\eta_3$; we explain
+why no single-cell argument can reach $\eta_3$.
+\end{abstract}
+
+\section{Setting and notation}
+
+By scaling $x\mapsto x/r$ we take $r=1$; then $\mu:=N(0,s^2I_2)$ with $s=\sigma/r$, density
+$\varphi_s(x)=(2\pi s^2)^{-1}e^{-|x|^2/(2s^2)}$. A \emph{packing} is a finite or countable family of
+closed unit discs $D_i=\bar B(c_i,1)$ with $|c_i-c_j|\ge 2$ for $i\neq j$; $U=\bigcup_iD_i$. Since the discs
+have pairwise disjoint interiors and circles are $\mu$-null, $\mu(U)=\sum_i\mu(D_i)$, and
+$\mu(D_i)=\Pr\bigl(\chi'^2_2(\lambda=|c_i|^2/s^2)\le 1/s^2\bigr)$.
+Write $S^*(s):=\sup_{\mathcal P}\mu(U)$.
+
+Put
+\[
+R:=\frac{2}{\sqrt3},\qquad \eta_2:=\frac{\pi}{\sqrt{12}}=\frac{\pi}{2\sqrt3}\approx 0.906900,\qquad
+c_1:=R(1-\eta_2)\approx 0.107503 .
+\]
+$R$ is the circumradius of the regular hexagon with inradius $1$, whose area is $2\sqrt3$.
+The (closed) Dirichlet--Voronoi cell of $c_i$ is $V_i=\{x:|x-c_i|\le|x-c_j|\ \forall j\}$, and the
+\emph{truncated cell} is $W_i:=V_i\cap \bar B(c_i,R)$.
+
+\paragraph{Elementary facts.} (F1) Only finitely many centres lie in any bounded set (the discs are
+disjoint up to boundaries and have area $\pi$). (F2) $D_i\subset W_i$: for $x\in D_i$ and $j\ne i$,
+$|x-c_j|\ge|c_i-c_j|-|x-c_i|\ge 2-1\ge|x-c_i|$, and $1\le R$. (F3) For $i\ne j$, $W_i\cap W_j$ lies on the
+bisector line of $c_i,c_j$, hence is Lebesgue-null; so for every nonnegative $f$,
+$\sum_i\int_{W_i}f\le\int_{\R^2}f$.
+
+\section{The geometric input: Fejes T\'oth's local lemma}
+
+\begin{lemma}[three points in a ball; any dimension]\label{lem:three}
+Let $y\in\R^d$, $\rho>0$, and let $p_1,p_2,p_3\in \bar B(y,\rho)$ with $|p_k-p_l|\ge2$ for $k\ne l$.
+Then $\rho\ge 2/\sqrt3$. Moreover, if at least two of the $p_k$ satisfy $|p_k-y|<\rho$, then $\rho>2/\sqrt3$.
+\end{lemma}
+\begin{proof}
+If some $p_k=y$ then $\rho\ge|p_l-y|\ge2>2/\sqrt3$ for $l\neq k$. Otherwise put $a_k=|p_k-y|\in(0,\rho]$ and
+$u_k=(p_k-y)/a_k$. Since $0\le|u_1+u_2+u_3|^2=3+2\sum_{k<l}\langle u_k,u_l\rangle$, some pair $k<l$ has
+$\langle u_k,u_l\rangle\ge-\tfrac12$. For that pair
+\[
+4\le|p_k-p_l|^2=a_k^2+a_l^2-2a_ka_l\langle u_k,u_l\rangle\le a_k^2+a_l^2+a_ka_l\le3\rho^2 .
+\]
+Hence $\rho\ge2/\sqrt3$. If two of the three points are strictly inside, every pair contains one of them,
+so the last inequality is strict and $4<3\rho^2$.
+\end{proof}
+
+\begin{lemma}[local lemma; Fejes T\'oth]\label{lem:FT}
+For every packing of unit discs in $\R^2$ and every $i$: $\ \area(W_i)\ge 2\sqrt3$. Trivially also
+$\area(W_i)\le\area \bar B(c_i,R)=4\pi/3$.
+\end{lemma}
+This is the classical lemma behind Fejes T\'oth's proof of the planar packing theorem
+\cite{FT1942,FTbook}: the Dirichlet cell, truncated by the disc of radius $2r/\sqrt3$ about the centre, has
+area at least that of the regular hexagon circumscribed about the disc. We give a complete proof, so no
+citation is load-bearing.
+
+\begin{proof}
+Translate so that $c_i=0$; write $B=\bar B(0,R)$. Let $N=\{j:|c_j|<2R\}$, finite by (F1). If $j\notin N$ and
+$x\in B$, then $|x-c_j|\ge|c_j|-R\ge R\ge|x|$, so $j$ does not constrain $W_i$. Thus
+\[
+W_i=B\setminus\bigcup_{j\in N}S_j,\qquad S_j:=\{x\in B:\ |x-c_j|<|x|\}=\{x\in B:\ \langle x,e_j\rangle>h_j\},
+\]
+with $e_j=c_j/|c_j|$ and $h_j=|c_j|/2\in[1,R)$. Each $S_j$ is a circular segment of $B$ (without its chord),
+whose boundary arc $\Gamma_j=S_j\cap\partial B$ has half-angle $\alpha_j=\arccos(h_j/R)\in(0,\pi/6]$,
+because $h_j/R\ge1/R=\sqrt3/2$. Its area is
+\[
+\area(S_j)=f(\alpha_j),\qquad f(\alpha):=\tfrac{R^2}{2}\,(2\alpha-\sin2\alpha).
+\]
+\emph{The segments are pairwise disjoint.} Suppose $x\in S_j\cap S_k$, $j\ne k$. Put $\rho=|x|\le R$. Then
+$0,c_j,c_k\in\bar B(x,\rho)$, pairwise at distance $\ge2$, and $|c_j-x|<\rho$, $|c_k-x|<\rho$. By
+Lemma~\ref{lem:three}, $\rho>2/\sqrt3=R$, a contradiction.
+
+Consequently the open arcs $\Gamma_j$ are pairwise disjoint, so $\sum_{j\in N}2\alpha_j\le2\pi$.
+Since $f''(\alpha)=2R^2\sin2\alpha\ge0$ on $[0,\pi/2]$ and $f(0)=0$, $f$ is convex and
+$f(\alpha)\le\frac{\alpha}{\pi/6}f(\pi/6)$ for $\alpha\in[0,\pi/6]$. Hence
+\[
+\sum_{j\in N}\area(S_j)\le\frac{6}{\pi}f(\pi/6)\sum_j\alpha_j\le 6f(\pi/6)
+=6\cdot\tfrac{2}{3}\Bigl(\tfrac{\pi}{3}-\tfrac{\sqrt3}{2}\Bigr)=\tfrac{4\pi}{3}-2\sqrt3,
+\]
+and $\area(W_i)\ge\area(B)-\sum_j\area(S_j)\ge 2\sqrt3$.
+\end{proof}
+
+\begin{remark}
+Untruncated Voronoi cells of an arbitrary packing may be unbounded; this is why we work with $W_i$
+throughout. $W_i$ is bounded ($\subset\bar B(c_i,R)$), contains $D_i$, and the $W_i$ are essentially disjoint.
+\end{remark}
+
+\section{Analytic inputs}
+
+\begin{lemma}[exponential moment of the uniform disc]\label{lem:mgf}
+For $a\in\R^2$: $\displaystyle\int_{|y|\le1}e^{\langle a,y\rangle}\,dy\le\pi\,e^{|a|^2/8}$.
+\end{lemma}
+\begin{proof}
+Let $Y$ be uniform on the unit disc. By rotation invariance $\E e^{\langle a,Y\rangle}=\E e^{\tau Y_1}$ with
+$\tau=|a|$; odd moments vanish, and in polar coordinates
+\[
+\E Y_1^{2k}=\frac1\pi\int_0^1\!\!\int_0^{2\pi}\rho^{2k+1}\cos^{2k}\theta\,d\theta\,d\rho
+=\frac{1}{2k+2}\cdot2\binom{2k}{k}4^{-k}=\frac{(2k)!}{4^k\,k!\,(k+1)!}.
+\]
+By monotone convergence $\E e^{\tau Y_1}=\sum_{k\ge0}\frac{(\tau^2/4)^k}{k!(k+1)!}
+\le\sum_{k\ge0}\frac{(\tau^2/8)^k}{k!}=e^{\tau^2/8}$, using $(k+1)!\ge2^k$.
+\end{proof}
+
+\begin{lemma}[Jensen lower bound]\label{lem:jensen}
+For a measurable $W\subset\R^2$ of finite positive area $A$, with $X$ uniform on $W$,
+$\displaystyle\int_W\varphi_s\ \ge\ \frac{A}{2\pi s^2}\exp\Bigl(-\frac{\E|X|^2}{2s^2}\Bigr)$.
+\end{lemma}
+\begin{proof}
+$\int_W\varphi_s=A\,\E\varphi_s(X)\ge A\exp(\E\log\varphi_s(X))$ by Jensen (convexity of $\exp$), and
+$\log\varphi_s(x)=-\log(2\pi s^2)-|x|^2/(2s^2)$.
+\end{proof}
+
+\section{The per-cell inequality}
+
+Define, for $t\ge0$,
+\[
+Z_s(t):=\frac{c_1\,t}{s^2}+\frac{17}{48\,s^2}+\frac{t^2}{8\,s^4},\qquad
+F_s(t):=\min\bigl\{1,\ \eta_2\,e^{Z_s(t)}\bigr\}.
+\]
+$Z_s$ and $F_s$ are nondecreasing in $t$.
+
+\begin{lemma}[per-cell inequality]\label{lem:cell}
+For every packing, every $s>0$ and every $i$, with $t=|c_i|$:\qquad
+$\mu(D_i)\le F_s(t)\,\mu(W_i)$.
+\end{lemma}
+\begin{proof}
+$\mu(D_i)\le\mu(W_i)$ by (F2), so it suffices to show $\mu(D_i)\le\eta_2e^{Z_s(t)}\mu(W_i)$ whenever
+$\eta_2e^{Z_s(t)}<1$. Write $c=c_i$, $A=\area(W_i)$, $v=\pi/A$. By Lemma~\ref{lem:FT},
+$v\in[3/4,\eta_2]$.
+
+\emph{Upper bound for $\mu(D_i)$.} With $x=c+y$, $|x|^2=t^2+2\langle c,y\rangle+|y|^2$, so by
+Lemma~\ref{lem:mgf} (with $a=-c/s^2$) and $e^{-|y|^2/(2s^2)}\le1$,
+\[
+\mu(D_i)\le\frac{e^{-t^2/(2s^2)}}{2\pi s^2}\int_{|y|\le1}e^{-\langle c,y\rangle/s^2}dy
+\le\frac{e^{-t^2/(2s^2)}}{2\pi s^2}\,\pi\,e^{t^2/(8s^4)}.
+\]
+\emph{Lower bound for $\mu(W_i)$.} Let $X$ be uniform on $W_i$ and $Y=X-c$. Then
+$\E|X|^2=t^2+2\langle c,\E Y\rangle+\E|Y|^2$. Because $D_i\subset W_i$ and $D_i-c$ is centrally symmetric,
+$A\,\E Y=\int_{W_i\setminus D_i}(x-c)\,dx$; as $W_i\setminus D_i\subset\bar B(c,R)$ has area $A-\pi$,
+$|\E Y|\le(A-\pi)R/A=(1-v)R$. Likewise
+\[
+\E|Y|^2=\frac1A\Bigl(\int_{D_i}|x-c|^2+\int_{W_i\setminus D_i}|x-c|^2\Bigr)
+\le\frac{\pi/2+(A-\pi)R^2}{A}=\frac v2+\frac43(1-v)\le\frac{3}{8}+\frac13=\frac{17}{24},
+\]
+the last step because the middle expression decreases in $v$ and $v\ge3/4$. Lemma~\ref{lem:jensen} gives
+\[
+\mu(W_i)\ge\frac{A}{2\pi s^2}\exp\Bigl(-\frac{t^2}{2s^2}-\frac{t(1-v)R}{s^2}-\frac{17}{48s^2}\Bigr).
+\]
+\emph{Ratio.} With $u:=tR/s^2$ and $E:=\exp\bigl(\frac{17}{48s^2}+\frac{t^2}{8s^4}\bigr)\ge1$,
+\[
+\frac{\mu(D_i)}{\mu(W_i)}\le E\cdot\psi(v),\qquad \psi(v):=v\,e^{u(1-v)},\quad v\in[3/4,\eta_2].
+\]
+\emph{Case $u\le1/\eta_2$.} $\psi'(v)=e^{u(1-v)}(1-uv)\ge0$ on $[3/4,\eta_2]$, so
+$\psi(v)\le\psi(\eta_2)=\eta_2e^{u(1-\eta_2)}=\eta_2e^{c_1t/s^2}$ and the ratio is
+$\le\eta_2e^{Z_s(t)}$.
+\emph{Case $u>1/\eta_2$.} Then $\eta_2e^{Z_s(t)}\ge\eta_2e^{u(1-\eta_2)}>\eta_2e^{(1-\eta_2)/\eta_2}\ge1$,
+where the last step is $x-1\ge\log x$ with $x=1/\eta_2$. So $F_s(t)=1$ and there is nothing to prove.
+\end{proof}
+
+\section{Main theorem}
+
+\begin{theorem}\label{thm:main}
+For every packing $\mathcal P$ of closed discs of radius $r$ in $\R^2$ and every $\sigma>0$, with $s=\sigma/r$,
+\[
+\mu_\sigma\Bigl(\bigcup_iD_i\Bigr)\ \le\ B(s):=\E\Bigl[F_s\bigl(|X|+R\bigr)\Bigr]
+=\int_0^\infty\min\Bigl\{1,\ \eta_2\,e^{Z_s(\rho+R)}\Bigr\}\,\frac{\rho}{s^2}e^{-\rho^2/(2s^2)}\,d\rho,
+\]
+where $X\sim N(0,s^2I_2)$ (so $|X|$ is Rayleigh$(s)$). In particular $B(s)\le1$ always.
+\end{theorem}
+\begin{proof}
+For $x\in W_i$, $|c_i|\le|x|+|x-c_i|\le|x|+R$, hence $F_s(|c_i|)\le F_s(|x|+R)$ by monotonicity.
+By Lemma~\ref{lem:cell} and (F3),
+\[
+\mu(U)=\sum_i\mu(D_i)\le\sum_iF_s(|c_i|)\int_{W_i}\varphi_s\le\sum_i\int_{W_i}F_s(|x|+R)\varphi_s(x)\,dx
+\le\int_{\R^2}F_s(|x|+R)\,\varphi_s(x)\,dx .\qedhere
+\]
+\end{proof}
+
+\begin{corollary}[form $\eta_2(1+g)$ with rate $O(1/s)$]\label{cor:rate}
+Let $s_0>1/2$ and, for $w\ge0$,
+$Y_{s_0}(w):=c_1\bigl(w+\tfrac{R}{s_0}\bigr)+\tfrac{1}{8s_0}\bigl(w+\tfrac{R}{s_0}\bigr)^2+\tfrac{17}{48s_0}$,
+\[
+C(s_0):=\int_0^\infty Y_{s_0}(w)\,e^{Y_{s_0}(w)/s_0}\,w\,e^{-w^2/2}\,dw<\infty .
+\]
+Then for all $s\ge s_0$:
+\[
+S^*(s)\le B(s)\le\eta_2\bigl(1+g(s)\bigr),\qquad g(s):=\E\bigl[e^{Z_s(|X|+R)}\bigr]-1\le\frac{C(s_0)}{s},
+\]
+and $\lim_{s\to\infty}s\,g(s)=c_1\sqrt{\pi/2}=R(1-\eta_2)\sqrt{\pi/2}\approx0.13474$.
+Numerically (quadrature) $C(1)=8.33$, $C(2)=0.877$, $C(3)=0.501$, $C(5)=0.318$, $C(10)=0.217$, $C(20)=0.174$.
+\end{corollary}
+\begin{proof}
+$B(s)\le\eta_2\E e^{Z}$ since $\min\{1,a\}\le a$. Write $|X|=sw$ with $w$ Rayleigh$(1)$ (density
+$we^{-w^2/2}$) and $Z=Z_s(sw+R)$. Then
+$sZ=c_1(w+\tfrac Rs)+\tfrac1{8s}(w+\tfrac Rs)^2+\tfrac{17}{48s}$; every term is nonincreasing in $s$, so
+for $s\ge s_0$: $sZ\le Y_{s_0}(w)$ and $Z\le Y_{s_0}(w)/s\le Y_{s_0}(w)/s_0$. Using $e^Z-1\le Ze^Z$
+($Z\ge0$), $g(s)\le\E[Ze^Z]\le\E[Y_{s_0}e^{Y_{s_0}/s_0}]/s=C(s_0)/s$. Finiteness of $C(s_0)$: the exponent
+contains $w^2/(8s_0^2)<w^2/2$ iff $s_0>1/2$. For the limit, $s(e^Z-1)\to c_1w$ pointwise, and
+$0\le s(e^Z-1)\le Y_{s_0}e^{Y_{s_0}/s_0}$ is integrable, so by dominated convergence
+$s\,g(s)\to c_1\E w=c_1\sqrt{\pi/2}$.
+\end{proof}
+
+\begin{proposition}[monotonicity of the true supremum]\label{prop:mono}
+$S^*$ is nonincreasing on $(0,\infty)$. Hence $S^*(s)\le\inf_{0<s'\le s}B(s')$.
+\end{proposition}
+\begin{proof}
+For $s'<s$, $\varphi_s=\varphi_{s'}*\varphi_{s''}$ with $s''^2=s^2-s'^2$. By Fubini,
+$\mu_s(U)=\int\varphi_{s''}(z)\,\mu_{s'}(U-z)\,dz\le\sup_z\mu_{s'}(U-z)\le S^*(s')$,
+because a translate of a packing is a packing.
+\end{proof}
+
+\begin{remark}[scope]
+(i) $B(s)<1$ only for $s\gtrsim2.29$ (numerical evaluation of the integral); for smaller $s$ the theorem is
+the trivial bound $1$. (ii) Lower bounds: a centred disc gives $S^*(s)\ge1-e^{-1/(2s^2)}$, so $S^*(s)\to1$
+as $s\to0$ and no bound of the form $\eta_2+o(1)$ can hold uniformly at small $s$.
+(iii) Centred hexagonal packings exceed $\eta_2$ only by amounts that become numerically invisible
+($<10^{-6}$) for $s\ge1.5$; the proven excess $\eta_2g(s)\sim0.122/s$ is therefore very likely far from
+sharp. The $O(1/s)$ term comes from the worst case in Lemma~\ref{lem:cell}, in which every truncated cell
+has its spare area $A-\pi$ placed on the side away from the origin; we have not shown that this cannot
+happen coherently, so we make no claim beyond $O(1/s)$.
+\end{remark}
+
+\section{Three dimensions}
+
+Let $\mathcal P$ be a packing of closed unit balls $D_i=\bar B(c_i,1)\subset\R^3$, $\mu=N(0,s^2I_3)$, and
+define $V_i$, $W_i=V_i\cap\bar B(c_i,R)$ with the same $R=2/\sqrt3$. Facts (F1)--(F3) hold verbatim.
+Let $V_3=4\pi/3$.
+
+\begin{lemma}[a simple local lemma in $\R^3$]\label{lem:FT3}
+$\vol(W_i)\ge A_3:=\tfrac{4\pi}{3}R^3-4\pi\,\frac{\kappa(R-1)}{\Omega(R-1)}\approx5.21071$, where
+$\kappa(x)=\pi x^2(R-x/3)$ and $\Omega(x)=2\pi x/R$ are the volume and solid angle of a cap of height $x$ of
+$\bar B(0,R)$. Hence each ball occupies at most the fraction $\delta_3:=V_3/A_3\approx0.803848$ of its
+truncated cell.
+\end{lemma}
+\begin{proof}
+As in Lemma~\ref{lem:FT}, $W_i=B\setminus\bigcup_{j\in N}S_j$ with $S_j$ open caps of height
+$x_j=R-h_j\in(0,R-1]$, $h_j=|c_j-c_i|/2\ge1$. Disjointness of the $S_j$ follows from
+Lemma~\ref{lem:three}, which holds in every dimension; hence the spherical caps $S_j\cap\partial B$ are
+disjoint and $\sum_j\Omega(x_j)\le4\pi R^2/R^2=4\pi$ (solid angles). As a function of the solid angle
+$\omega=\Omega(x)$ (linear in $x$), the cap volume $\kappa$ is convex ($\kappa''(x)=2\pi(R-x)>0$) with
+$\kappa(0)=0$, so $\kappa(x_j)\le\Omega(x_j)\,\kappa(R-1)/\Omega(R-1)$. Summing gives the claim.
+\end{proof}
+
+\begin{theorem}[3D analogue]\label{thm:3d}
+With $c_1^{(3)}=R(1-\delta_3)\approx0.226497$, $K_3:=\tfrac35v_*+R^2(1-v_*)\approx0.85696$ where
+$v_*=V_3/(\tfrac{4\pi}3R^3)=(\sqrt3/2)^3$, and
+$Z^{(3)}_s(t)=\frac{c_1^{(3)}t}{s^2}+\frac{K_3}{2s^2}+\frac{t^2}{10s^4}$, every packing of unit balls satisfies
+\[
+\mu\Bigl(\bigcup_iD_i\Bigr)\le B_3(s):=\E\min\bigl\{1,\ \delta_3e^{Z^{(3)}_s(|X|+R)}\bigr\},\qquad X\sim N(0,s^2I_3),
+\]
+and $B_3(s)=\delta_3\bigl(1+c_1^{(3)}\,2\sqrt{2/\pi}\,s^{-1}+o(s^{-1})\bigr)$, i.e.\ excess
+$\approx0.361\,\delta_3/s$.
+\end{theorem}
+\begin{proof}
+Identical to Lemma~\ref{lem:cell} and Theorem~\ref{thm:main} with these changes.
+(a) For $Y$ uniform in the unit ball, $Y_1$ has density $\tfrac34(1-y^2)$ on $[-1,1]$, so
+$\E Y_1^{2k}=\frac{3}{(2k+1)(2k+3)}$ and $\E e^{\tau Y_1}=\sum_k\frac{3\tau^{2k}}{(2k)!(2k+1)(2k+3)}
+\le\sum_k\frac{(\tau^2/10)^k}{k!}$, since $3\cdot10^kk!\le(2k)!(2k+1)(2k+3)$ (equality at $k=0$; the
+right/left ratio is multiplied by $(2k+5)/5\ge1$ when $k\to k+1$). Hence $\mu(D_i)\le
+(2\pi s^2)^{-3/2}e^{-t^2/(2s^2)}V_3e^{t^2/(10s^4)}$.
+(b) $v=V_3/\vol(W_i)\in[v_*,\delta_3]$ by Lemma~\ref{lem:FT3}; $|\E Y|\le(1-v)R$;
+$\E|Y|^2\le\frac35v+R^2(1-v)\le K_3$ (decreasing in $v$).
+(c) The case split uses $u\le1/\delta_3$ versus $u>1/\delta_3$, and $\delta_3e^{(1-\delta_3)/\delta_3}\ge1$
+again by $x-1\ge\log x$. The asymptotics follow as in Corollary~\ref{cor:rate} with
+$\E|X|=2s\sqrt{2/\pi}$ for the $\chi_3$ law.
+\end{proof}
+
+\begin{remark}[why this does not reach $\eta_3=\pi/\sqrt{18}\approx0.7405$]
+Any argument that bounds a \emph{single} (truncated) cell can at best give the dodecahedral bound: by the
+theorem of Hales and McLaughlin \cite{HM2010} every Voronoi cell of a unit-ball packing has volume at least
+that of the regular dodecahedron of inradius $1$, and this is attained by a local configuration of $12$
+neighbours, so single-cell arguments cannot go below the corresponding fraction $\approx0.7547>\eta_3$.
+Our elementary lemma gives the weaker $\delta_3\approx0.8039$ (weaker also than Rogers' simplex bound
+$\approx0.7797$ \cite{Rogers1958}, which is a global density bound and is not used here). Reaching $\eta_3$
+would require Hales' multi-cell machinery \cite{Hales2005} in a Gaussian-weighted form; we do not attempt this.
+So in 3D we prove $\sup_{\mathcal P}\mu(\bigcup D_i)\le\delta_3(1+O(1/s))$ with $\delta_3\approx0.8039$, not
+$\eta_3(1+o(1))$.
+\end{remark}
+
+\section{Numerical check}
+Script \texttt{W1\_check.py}, output \texttt{W1\_results.csv}. Lower bounds are exact sums of
+noncentral-$\chi^2$ CDFs over hexagonal packings (offsets: disc-, hole-, edge-centred, plus a $7\times7$
+offset grid over the fundamental triangle) and the single centred disc.
+
+\begin{center}
+\begin{tabular}{rcccc}
+\toprule
+$s$ & best packing found & $\eta_2$ & $B(s)$ & $\eta_2(1+g(s))$\\
+\midrule
+0.45 & 0.96712 (hex, disc-centred) & 0.90690 & 1 & --\\
+0.60 & 0.93018 & 0.90690 & 1 & $\gg1$\\
+0.80 & 0.91063 & 0.90690 & 1 & $\gg1$\\
+1.00 & 0.90725 & 0.90690 & 1 & 4.29\\
+2.00 & 0.90690 & 0.90690 & 1 & 1.240\\
+2.50 & 0.90690 & 0.90690 & 0.99981 & 1.109\\
+3.00 & 0.90690 & 0.90690 & 0.99608 & 1.046\\
+4.00 & 0.90690 & 0.90690 & 0.97868 & 0.9885\\
+5.00 & 0.90690 & 0.90690 & 0.96096 & 0.9626\\
+6.00 & 0.90690 & 0.90690 & 0.94813 & 0.9483\\
+10.0 & 0.90690 & 0.90690 & 0.92631 & 0.9263\\
+\bottomrule
+\end{tabular}
+\end{center}
+The bound is never violated. A pixel-level check on random packings confirms Lemma~\ref{lem:FT}
+(minimum truncated-cell area $3.4640$ vs.\ $2\sqrt3=3.4641$, attained by a hexagonal patch) and
+Lemma~\ref{lem:cell} (maximal ratio $0.961\le1$).
+
+\begin{thebibliography}{9}
+\bibitem{FT1942} L.~Fejes T\'oth, \"Uber die dichteste Kugellagerung, \emph{Math.\ Z.} 48 (1942/43), 676--684.
+  doi:10.1007/BF01180035.
+\bibitem{FTbook} L.~Fejes T\'oth, G.~Fejes T\'oth, W.~Kuperberg, \emph{Lagerungen: Arrangements in the Plane,
+  on the Sphere, and in Space}, Grundlehren der math.\ Wiss.\ 360, Springer, 2023 (English translation of
+  the 1953 original). doi:10.1007/978-3-031-21800-2.
+\bibitem{HM2010} T.~C.~Hales, S.~McLaughlin, The dodecahedral conjecture, \emph{J.\ Amer.\ Math.\ Soc.} 23
+  (2010), 299--344. doi:10.1090/S0894-0347-09-00647-X.
+\bibitem{Rogers1958} C.~A.~Rogers, The packing of equal spheres, \emph{Proc.\ London Math.\ Soc.} (3) 8
+  (1958), 609--620. doi:10.1112/plms/s3-8.4.609.
+\bibitem{Hales2005} T.~C.~Hales, A proof of the Kepler conjecture, \emph{Ann.\ of Math.} 162 (2005),
+  1065--1185. doi:10.4007/annals.2005.162.1065.
+\end{thebibliography}
+\end{document}

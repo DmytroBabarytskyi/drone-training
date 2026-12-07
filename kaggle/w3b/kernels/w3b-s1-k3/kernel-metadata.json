@@ -1,0 +1,15 @@
+{
+ "id": "dmytrobabarytskyi/w3b-s1-k3",
+ "title": "w3b-s1-k3",
+ "code_file": "runner.py",
+ "language": "python",
+ "kernel_type": "script",
+ "is_private": "true",
+ "enable_gpu": "false",
+ "enable_internet": "true",
+ "dataset_sources": [
+  "dmytrobabarytskyi/swarm-intercept-mappo-code"
+ ],
+ "competition_sources": [],
+ "kernel_sources": []
+}

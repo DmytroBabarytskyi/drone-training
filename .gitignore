@@ -34,3 +34,10 @@ recordings/
 .vscode/
 .DS_Store
 Thumbs.db
+
+# ...and the RiE revision's evaluated checkpoints (15 PPO + 15 MAPPO + 5 BC, ~42 MB),
+# which experiments/rie/e10_policy_comparison_v2.py loads.
+!experiments/rie/checkpoints/
+!experiments/rie/checkpoints/**/
+!experiments/rie/checkpoints/**/*.zip
+!experiments/rie/checkpoints/**/*.pt
